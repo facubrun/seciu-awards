@@ -1,0 +1,427 @@
+:root {
+  color-scheme: light;
+  /* Azules institucionales: logo de SeCIU y banner de Latin SECIU Awards. */
+  --brand: #003399;
+  --brand-dark: #0b4a86;
+  --bg: #f1f4fa;
+  --card: #ffffff;
+  --text: #14213d;
+  --muted: #5b6780;
+  --border: #d5dcea;
+  --accent: var(--brand);
+  --accent-text: #ffffff;
+  --danger: #c62f3d;
+  --ok: #1d8a53;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+}
+
+main.wide {
+  max-width: 760px;
+}
+
+.brand {
+  background: var(--brand-dark);
+  padding: 6px 0;
+}
+
+.brand img {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.logo {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 24px auto 8px;
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin: 8px 0 16px;
+  color: var(--brand);
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin: 0 0 12px;
+  color: var(--brand-dark);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--brand);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+label:last-child {
+  margin-bottom: 0;
+}
+
+/* 16px mínimo para que iOS no haga zoom al enfocar. */
+input[type='text'],
+input[type='email'],
+input[type='password'],
+select,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 12px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+label.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+label.check input {
+  width: 22px;
+  height: 22px;
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-text);
+  cursor: pointer;
+}
+
+button.block {
+  width: 100%;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+button.link {
+  padding: 6px 8px;
+  background: none;
+  color: var(--danger);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.intro {
+  margin-top: 0;
+}
+
+.small {
+  font-size: 0.85rem;
+}
+
+.error {
+  color: var(--danger);
+  margin: 0 0 12px;
+}
+
+.ok {
+  color: var(--ok);
+}
+
+.card.missing {
+  border-color: var(--danger);
+  background: #fdf0f1;
+}
+
+.card.missing h2 {
+  color: var(--danger);
+}
+
+.missing-note {
+  display: none;
+  margin: 8px 0 0;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.card.missing .missing-note {
+  display: block;
+}
+
+.center {
+  text-align: center;
+}
+
+ul.rows {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+
+ul.rows li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+ul.rows li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.points {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.result-group {
+  margin-bottom: 20px;
+}
+
+.result-group h3 {
+  font-size: 1rem;
+  margin: 0 0 4px;
+}
+
+.avatar {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--border);
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.pick select {
+  flex: 1;
+  min-width: 0;
+  margin-top: 0;
+}
+
+.pick-slot:empty {
+  display: none;
+}
+
+.pick-slot {
+  display: flex;
+}
+
+.phrase {
+  font-size: 1.1rem;
+}
+
+.counter {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+ul.rows li > .row-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-wrap: break-word;
+}
+
+ul.rows li > .row-actions {
+  flex: 0 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+button.link.neutral {
+  color: var(--brand);
+}
+
+.podium {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0 12px;
+}
+
+.podium-step {
+  flex: 1;
+  min-width: 0;
+  max-width: 150px;
+  text-align: center;
+}
+
+.podium-person {
+  animation: podium-drop 0.5s ease-out both;
+}
+
+.podium-name {
+  margin: 4px 0 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.podium-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px 10px 0 0;
+  background: var(--brand-dark);
+  color: #ffffff;
+  font-weight: 700;
+  transform-origin: bottom;
+  animation: podium-rise 0.6s ease-out both;
+}
+
+.medal {
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.place-1 .podium-block {
+  height: 120px;
+  background: var(--brand);
+}
+
+.place-2 .podium-block {
+  height: 90px;
+}
+
+.place-3 .podium-block {
+  height: 68px;
+}
+
+.place-1 .avatar {
+  width: 64px;
+  height: 64px;
+  font-size: 1.4rem;
+  box-shadow: 0 0 0 3px #e0b020;
+}
+
+/* Suben de a uno: 3.º, 2.º y por último el 1.º. */
+.place-3 .podium-block {
+  animation-delay: 0s;
+}
+
+.place-3 .podium-person {
+  animation-delay: 0.5s;
+}
+
+.place-2 .podium-block {
+  animation-delay: 0.7s;
+}
+
+.place-2 .podium-person {
+  animation-delay: 1.2s;
+}
+
+.place-1 .podium-block {
+  animation-delay: 1.4s;
+}
+
+.place-1 .podium-person {
+  animation-delay: 1.9s;
+}
+
+@keyframes podium-rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes podium-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .podium-block,
+  .podium-person {
+    animation: none;
+  }
+}
+
+.badge {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.podium-avatars {
+  display: flex;
+  justify-content: center;
+}
+
+.podium-avatars .avatar + .avatar {
+  margin-left: -12px;
+}
